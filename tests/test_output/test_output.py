@@ -246,6 +246,15 @@ def test_sidebar_links_output(
 		if meta.get("content", '') == "width=device-width, initial-scale=0.9, maximum-scale=0.9":
 			meta.extract()  # type: ignore[attr-defined]
 
+	for search in cast(List[Dict], page.find_all("search", attrs={"id": "searchbox", "role": "search"})):
+		search.next_sibling.next_sibling.extract()  # type: ignore[attr-defined]
+		search.next_sibling.extract()  # type: ignore[attr-defined]
+		search.extract()  # type: ignore[attr-defined]
+	for search in cast(List[Dict], page.find_all("div", attrs={"id": "searchbox", "role": "search"})):
+		search.next_sibling.next_sibling.extract()  # type: ignore[attr-defined]
+		search.next_sibling.extract()  # type: ignore[attr-defined]
+		search.extract()  # type: ignore[attr-defined]
+
 	page = remove_html_footer(page)
 	page = remove_html_link_tags(page)
 

@@ -488,21 +488,6 @@
        </li>
       </ul>
      </div>
-     <{% if sphinx_version >= (7, 3) %}search{% else %}div{% endif %} id="searchbox" role="search" style="display: none">
-      <h3 id="searchlabel">
-       Quick search
-      </h3>
-      <div class="searchformwrapper">
-       <form action="search.html" class="search" method="get">
-        <input aria-labelledby="searchlabel" {% if sphinx_version >= (4, 1) %}autocapitalize="off" autocomplete="off" autocorrect="off" name="q" spellcheck="false"{% else %}name="q"{% endif %} type="text"/>
-        <input type="submit" value="Go"/>
-       </form>
-      </div>
-     </{% if sphinx_version >= (7, 3) %}search{% else %}div{% endif %}>
-     <script>{% if sphinx_version >= (5, 0) %}
-      document.getElementById('searchbox').style.display = "block"{% else %}
-      $('#searchbox').show(0);{% endif %}
-     </script>
     </div>{% if sphinx_version >= (8, 1) %}
       <div class="clearer">
       </div>{% endif %}
