@@ -167,6 +167,7 @@ from sphinx.writers.latex import LaTeXTranslator
 
 # this package
 from sphinx_toolbox._css import dump_css
+from sphinx_toolbox._pythonlexer import setup_custom_python_lexer
 from sphinx_toolbox.utils import Config, OptionSpec, SphinxExtMetadata, metadata_add_version
 
 __all__ = (
@@ -445,5 +446,7 @@ def setup(app: Sphinx) -> SphinxExtMetadata:
 	app.connect("config-inited", configure)
 	app.add_css_file("sphinx-toolbox-code.css")
 	app.connect("build-finished", copy_asset_files)
+
+	setup_custom_python_lexer(app)
 
 	return {"parallel_read_safe": True}
