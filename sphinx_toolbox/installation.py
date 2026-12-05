@@ -190,6 +190,7 @@ from sphinx.util.docutils import SphinxDirective
 
 # this package
 from sphinx_toolbox import _css
+from sphinx_toolbox._bashlexer import setup_custom_bash_lexer
 from sphinx_toolbox.utils import Config, OptionSpec, Purger, SphinxExtMetadata, flag, metadata_add_version
 
 __all__ = (
@@ -782,5 +783,7 @@ def setup(app: Sphinx) -> SphinxExtMetadata:
 	# Ensure this happens after tabs.js has been added
 	app.connect("config-inited", _on_config_inited, priority=510)
 	app.connect("build-finished", copy_asset_files)
+
+	setup_custom_bash_lexer(app)
 
 	return {"parallel_read_safe": True}
