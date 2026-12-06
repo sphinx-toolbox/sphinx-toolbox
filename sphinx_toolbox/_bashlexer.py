@@ -4,7 +4,6 @@
 # and https://github.com/pygments/pygments/blob/77a939e97337d85c9479232f426549bd27798685/AUTHORS
 
 # 3rd party
-import sphinx_prompt
 from pygments.lexer import bygroups, include
 from pygments.lexers import shell
 from pygments.token import Comment, Keyword, Name, Number, Operator, Punctuation, String, Text
@@ -108,4 +107,11 @@ def setup_custom_bash_lexer(app: Sphinx):
 
 	# Ensure the custom lexer, which preserves whitespace, is set up
 	app.add_lexer("bash", BashLexer)
-	sphinx_prompt.LEXERS["bash"] = BashLexer
+
+	try:
+		# 3rd party
+		import sphinx_prompt
+	except ImportError:
+		pass
+	else:
+		sphinx_prompt.LEXERS["bash"] = BashLexer
