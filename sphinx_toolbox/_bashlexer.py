@@ -4,6 +4,7 @@
 # and https://github.com/pygments/pygments/blob/77a939e97337d85c9479232f426549bd27798685/AUTHORS
 
 # 3rd party
+import importlib
 from pygments.lexer import bygroups, include
 from pygments.lexers import shell
 from pygments.token import Comment, Keyword, Name, Number, Operator, Punctuation, String, Text
@@ -112,6 +113,6 @@ def setup_custom_bash_lexer(app: Sphinx):
 		# 3rd party
 		import sphinx_prompt
 	except ImportError:
-		pass
-	else:
-		sphinx_prompt.LEXERS["bash"] = BashLexer
+		sphinx_prompt = importlib.import_module("sphinx-prompt")
+
+	sphinx_prompt.LEXERS["bash"] = BashLexer
