@@ -165,11 +165,11 @@ class TypedDictDocumenter(ClassDocumenter):  # noqa: PRM002
 	objtype = "typeddict"
 	directivetype = "typeddict"
 	priority = 20
-	option_spec: Dict[str, Callable] = {
-			"noindex": flag,
-			"alphabetical": flag,
-			"show-inheritance": flag,
-			}
+	option_spec: Dict[str, Callable] = {  # type: ignore[misc]  # TODO
+					"noindex": flag,
+					"alphabetical": flag,
+					"show-inheritance": flag,
+					}
 
 	def __init__(self, *args: Any) -> None:
 		super().__init__(*args)
@@ -458,7 +458,7 @@ class TypedDictDocumenter(ClassDocumenter):  # noqa: PRM002
 		# process members and determine which to skip
 		for m in members:
 			if sphinx.version_info >= (7, 0):
-				membername, member = m.__name__, m.object  # type: ignore[union-attr]
+				membername, member = m.__name__, m.object
 			else:
 				membername, member = m
 			# if isattr is True, the member is documented as an attribute

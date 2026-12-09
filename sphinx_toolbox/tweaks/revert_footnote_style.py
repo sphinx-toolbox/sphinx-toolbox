@@ -118,7 +118,7 @@ def visit_label(self, node: docutils.nodes.label) -> None:  # pragma: no cover
 
 def depart_label(self, node: docutils.nodes.label) -> None:  # pragma: no cover
 	if self.settings.footnote_backlinks:
-		backrefs = node.parent["backrefs"]
+		backrefs = node.parent.get("backrefs", [])
 		if len(backrefs) == 1:
 			self.body.append("</a>")
 	self.body.append("</span>")

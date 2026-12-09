@@ -318,8 +318,8 @@ def test_latex_output_latex_layout(
 	assert app.builder.name.lower() == "latex"
 
 	app.setup_extension("sphinx_toolbox.tweaks.latex_layout")
-	app.config.needspace_amount = r"4\baselineskip"  # type: ignore[attr-defined]
-	app.config.intersphinx_mapping = {"python": ("https://docs.python.org/3/", None)}  # type: ignore[attr-defined]
+	app.config.needspace_amount = r"4\baselineskip"
+	app.config.intersphinx_mapping = {"python": ("https://docs.python.org/3/", None)}
 	app.events.emit("config-inited", app.config)
 
 	with pre_commit_flake8_contextmanager():
@@ -360,7 +360,7 @@ def test_latex_output_autosummary_col_type(
 
 	assert app.builder is not None
 	assert app.builder.name.lower() == "latex"
-	app.config.autosummary_col_type = r"\Y"  # type: ignore[attr-defined]
+	app.config.autosummary_col_type = r"\Y"
 
 	with pre_commit_flake8_contextmanager():
 		app.build()

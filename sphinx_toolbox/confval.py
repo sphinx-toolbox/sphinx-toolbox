@@ -138,7 +138,7 @@ class ConfigurationValue(GenericObject):
 
 	indextemplate: str = "%s (configuration value)"
 
-	option_spec: OptionSpec = {  # type: ignore[assignment]
+	option_spec: OptionSpec = {  # type: ignore[misc,assignment]  # TODO
 		"type": directives.unchanged_required,
 		"required": directives.unchanged_required,
 		"default": directives.unchanged_required,

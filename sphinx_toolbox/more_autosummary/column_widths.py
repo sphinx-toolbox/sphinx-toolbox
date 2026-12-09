@@ -248,7 +248,7 @@ def configure(app: Sphinx, config: Config) -> None:
 	latex_preamble.blankline()
 
 	latex_elements["preamble"] = str(latex_preamble)
-	config.latex_elements = latex_elements  # type: ignore[attr-defined]
+	config.latex_elements = latex_elements
 
 
 @metadata_add_version

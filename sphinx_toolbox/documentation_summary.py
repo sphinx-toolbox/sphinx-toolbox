@@ -219,7 +219,12 @@ def setup(app: Sphinx) -> SphinxExtMetadata:
 
 	app.connect("config-inited", configure, priority=550)
 	app.add_directive("documentation-summary", DocumentationSummaryDirective)
-	app.add_config_value("documentation_summary", None, "env", types=[str, None])
+	app.add_config_value(
+			"documentation_summary",
+			None,
+			"env",
+			types=[str, None],  # type: ignore[list-item]  # TODO
+			)
 	app.connect("env-purge-doc", summary_node_purger.purge_nodes)
 
 	return {"parallel_read_safe": True}

@@ -615,10 +615,10 @@ def add_nbsp_substitution(config: sphinx.config.Config) -> None:
 	nbsp_sub = ".. |nbsp| unicode:: 0xA0\n   :trim:"
 
 	if not config.rst_prolog:
-		config.rst_prolog = ''  # type: ignore[attr-defined]
+		config.rst_prolog = ''
 
 	if nbsp_sub not in config.rst_prolog:
-		config.rst_prolog = '\n'.join([config.rst_prolog, '', nbsp_sub])  # type: ignore[attr-defined]
+		config.rst_prolog = '\n'.join([config.rst_prolog, '', nbsp_sub])
 
 
 _OBJTYPES_CSS_FALLBACKS = {
@@ -740,9 +740,9 @@ if TYPE_CHECKING:
 		smartquotes: Any
 		smartquotes_action: Any
 		smartquotes_excludes: Any
-		config_values: Dict[str, Tuple]
+		config_values: Dict[str, Tuple]  # type: ignore[assignment]  # TODO
 		overrides: Dict
-		values: Dict[str, Tuple]
+		values: Dict[str, Tuple]  # type: ignore[assignment]  # TODO
 		setup: Optional[Callable]
 		extensions: List[str]
 		latex_engine: str

@@ -69,7 +69,7 @@ from sphinx_toolbox.utils import SphinxExtMetadata, metadata_add_version
 
 if TYPE_CHECKING:
 	# 3rd party
-	from sphinx.ext.autodoc import ObjectMembers
+	from sphinx.ext.autodoc import ObjectMembers  # type: ignore[attr-defined]  # TODO
 
 	ObjectMembers = ObjectMembers
 else:

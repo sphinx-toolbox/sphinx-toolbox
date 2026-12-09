@@ -492,7 +492,7 @@ def _patch_reorder_transform() -> None:
 	# 3rd party
 	import sphinx.transforms
 	if sphinx.version_info >= (7, 2):
-		orig_reorder_func = sphinx.transforms._reorder_index_target_nodes  # type: ignore[attr-defined]
+		orig_reorder_func = sphinx.transforms._reorder_index_target_nodes
 
 		def _reorder_index_target_nodes(start_node: nodes.target) -> None:
 			if start_node.attributes.get("namedtuple_field", False):
@@ -500,7 +500,7 @@ def _patch_reorder_transform() -> None:
 
 			orig_reorder_func(start_node)
 
-		sphinx.transforms._reorder_index_target_nodes = _reorder_index_target_nodes  # type: ignore[attr-defined]
+		sphinx.transforms._reorder_index_target_nodes = _reorder_index_target_nodes
 
 
 @metadata_add_version

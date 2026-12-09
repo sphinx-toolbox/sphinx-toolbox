@@ -490,7 +490,7 @@ class TypedAttributeDocumenter(  # type: ignore[misc]  # noqa: PRM002
 		orig = self.env.config.autodoc_inherit_docstrings
 
 		try:
-			self.env.config.autodoc_inherit_docstrings = False  # type: ignore[attr-defined]
+			self.env.config.autodoc_inherit_docstrings = False
 
 			# Sphinx's signature is wrong wrt Optional
 			if sphinx.version_info >= (4, 0):
@@ -519,7 +519,7 @@ class TypedAttributeDocumenter(  # type: ignore[misc]  # noqa: PRM002
 				super_get_doc = super().get_doc(enc, ign)  # type: ignore[call-arg]
 				return super_get_doc or []
 		finally:
-			self.env.config.autodoc_inherit_docstrings = orig  # type: ignore[attr-defined]
+			self.env.config.autodoc_inherit_docstrings = orig
 
 	def add_content(self, more_content: Optional[StringList], no_docstring: bool = False) -> None:
 		"""

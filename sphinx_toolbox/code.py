@@ -192,7 +192,7 @@ class CodeBlock(sphinx.directives.code.CodeBlock):
 		:autosummary-sections: ;;
 	"""
 
-	option_spec: OptionSpec = {  # type: ignore[assignment]
+	option_spec: OptionSpec = {  # type: ignore[misc,assignment]  # TODO
 		"force": directives.flag,
 		"linenos": directives.flag,
 		"tab-width": int,
@@ -246,10 +246,10 @@ class CodeCell(CodeBlock):
 	.. versionadded:: 2.6.0
 	"""  # noqa: D400
 
-	option_spec: OptionSpec = {
-			**CodeBlock.option_spec,
-			"execution-count": directives.positive_int,
-			}
+	option_spec: OptionSpec = {  # type: ignore[misc]  # TODO
+		**CodeBlock.option_spec,
+		"execution-count": directives.positive_int,
+	}
 
 	_prompt: str = "In [%s]:"
 	_class: str = "code-cell"

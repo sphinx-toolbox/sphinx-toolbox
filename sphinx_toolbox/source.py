@@ -247,7 +247,7 @@ def _configure(app: Sphinx, config: "Config") -> None:
 	:param config:
 	"""
 
-	config.source_link_target = str(config.source_link_target).lower().strip()  # type: ignore[attr-defined]
+	config.source_link_target = str(config.source_link_target).lower().strip()
 
 	if config.source_link_target not in {"sphinx", "github"}:
 		# this package

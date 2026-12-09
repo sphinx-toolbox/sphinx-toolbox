@@ -338,6 +338,7 @@ class FunctionDocumenter(OverloadMixin, autodoc.FunctionDocumenter):  # type: ig
 
 		if overloaded:
 			if self.env.config.overloads_location == "signature":
+				assert self.analyzer is not None
 				the_overloads = self.analyzer.overloads.get('.'.join(self.objpath))
 				assert the_overloads is not None
 				for overload in the_overloads:
@@ -415,6 +416,7 @@ class MethodDocumenter(OverloadMixin, autodoc.MethodDocumenter):  # type: ignore
 
 		if overloaded:
 			if self.env.config.overloads_location == "signature":
+				assert self.analyzer is not None
 				the_overloads = self.analyzer.overloads.get('.'.join(self.objpath))
 				assert the_overloads is not None
 				for overload in the_overloads:

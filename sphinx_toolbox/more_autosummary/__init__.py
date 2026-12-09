@@ -568,7 +568,7 @@ class PatchedAutoSummModuleDocumenter(autodocsumm.AutoSummModuleDocumenter):
 					doc = None
 
 			if sphinx_gt_41:
-				doc, metadata = separate_metadata(doc)  # type: ignore[arg-type]
+				doc, metadata = separate_metadata(doc)
 			else:
 				metadata = extract_metadata(doc)
 
@@ -777,11 +777,11 @@ def _patch_filter_members() -> None:
 			want_all: bool,
 			) -> List[Tuple[str, Any, bool]]:
 		if members and isinstance(members[0], tuple):
-			members = [ObjectMember(*m) for m in members]
+			members = [ObjectMember(*m) for m in members]  # type: ignore[misc]  # TODO
 
 		return orig_filter_members(self, members, want_all)
 
-	Documenter.filter_members = _documenter_filter_members  # type: ignore[method-assign, assignment]
+	Documenter.filter_members = _documenter_filter_members  # type: ignore[method-assign]
 
 
 def _after_config_inited(app: Sphinx, config: Any) -> None:
@@ -812,14 +812,14 @@ def setup(app: Sphinx) -> SphinxExtMetadata:
 	app.add_config_value(
 			"autodocsumm_member_order",
 			default="alphabetical",
-			rebuild=True,
+			rebuild=True,  # type: ignore[arg-type]  # TODO
 			types=ENUM("alphabetic", "alphabetical", "bysource"),
 			)
 
 	app.add_config_value(
 			"autosummary_col_type",
 			default=r"\X",
-			rebuild="latex",
+			rebuild="latex",  # type: ignore[arg-type]  # TODO
 			types=[str],
 			)
 

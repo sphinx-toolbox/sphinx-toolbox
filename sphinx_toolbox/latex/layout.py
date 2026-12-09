@@ -127,7 +127,7 @@ def configure(app: Sphinx, config: Config) -> None:
 	"""
 
 	if not hasattr(config, "latex_elements"):  # pragma: no cover
-		config.latex_elements = {}  # type: ignore[attr-defined]
+		config.latex_elements = {}
 
 	latex_elements = (config.latex_elements or {})
 
@@ -200,6 +200,11 @@ def setup(app: Sphinx) -> SphinxExtMetadata:
 	app.add_node(addnodes.desc, latex=(visit_desc, LaTeXTranslator.depart_desc), override=True)
 	app.add_node(nodes.field_list, latex=(visit_field_list, depart_field_list), override=True)
 	app.add_node(nodes.paragraph, latex=(visit_paragraph, LaTeXTranslator.depart_paragraph), override=True)
-	app.add_config_value("needspace_amount", default=None, rebuild="latex", types=[str])
+	app.add_config_value(
+			"needspace_amount",
+			default=None,
+			rebuild="latex",  # type: ignore[arg-type]  # TODO
+			types=[str],
+			)
 
 	return {"parallel_read_safe": True}

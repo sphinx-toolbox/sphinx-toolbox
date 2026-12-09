@@ -848,7 +848,7 @@ def configure(app: Sphinx, config: Config) -> None:
 	latex_preamble.append(r"\definecolor{regex_any}{HTML}{FF4500}")
 
 	latex_elements["preamble"] = str(latex_preamble)
-	app.config.latex_elements = latex_elements  # type: ignore[attr-defined]
+	app.config.latex_elements = latex_elements
 	add_nbsp_substitution(config)
 
 

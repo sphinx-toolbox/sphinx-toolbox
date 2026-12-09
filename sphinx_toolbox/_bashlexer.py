@@ -3,17 +3,28 @@
 # See https://github.com/pygments/pygments/blob/77a939e97337d85c9479232f426549bd27798685/LICENSE
 # and https://github.com/pygments/pygments/blob/77a939e97337d85c9479232f426549bd27798685/AUTHORS
 
-# 3rd party
+# stdlib
 import importlib
-from pygments.lexer import bygroups, include
-from pygments.lexers import shell
-from pygments.token import Comment, Keyword, Name, Number, Operator, Punctuation, String, Text
+
+# 3rd party
+from pygments.lexer import bygroups, include  # type: ignore[import-untyped]
+from pygments.lexers import shell  # type: ignore[import-untyped]
+from pygments.token import (  # type: ignore[import-untyped]
+		Comment,
+		Keyword,
+		Name,
+		Number,
+		Operator,
+		Punctuation,
+		String,
+		Text
+		)
 from sphinx.application import Sphinx
 
 __all__ = ["BashLexer", "setup_custom_bash_lexer"]
 
 
-class BashLexer(shell.BashLexer):
+class BashLexer(shell.BashLexer):  # noqa: D101
 
 	tokens = {
 			"root": [
@@ -99,7 +110,7 @@ class BashLexer(shell.BashLexer):
 			}
 
 
-def setup_custom_bash_lexer(app: Sphinx):
+def setup_custom_bash_lexer(app: Sphinx) -> None:
 	"""
 	Setup the custom bash lexer which preserves whitespace.
 

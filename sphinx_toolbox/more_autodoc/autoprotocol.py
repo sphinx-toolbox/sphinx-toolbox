@@ -186,12 +186,12 @@ class ProtocolDocumenter(ClassDocumenter):  # noqa: PRM002
 	objtype = "protocol"
 	directivetype = "protocol"
 	priority = 20
-	option_spec: Dict[str, Callable] = {
-			"noindex": flag,
-			"member-order": member_order_option,
-			"show-inheritance": flag,
-			"exclude-protocol-members": exclude_members_option,
-			}
+	option_spec: Dict[str, Callable] = {  # type: ignore[misc]  # TODO
+		"noindex": flag,
+		"member-order": member_order_option,
+		"show-inheritance": flag,
+		"exclude-protocol-members": exclude_members_option,
+	}
 
 	globally_excluded_methods = {
 			"__module__",
@@ -325,7 +325,7 @@ class ProtocolDocumenter(ClassDocumenter):  # noqa: PRM002
 		# process members and determine which to skip
 		for m in members:
 			if sphinx.version_info >= (7, 0):
-				membername, member = m.__name__, m.object  # type: ignore[union-attr]
+				membername, member = m.__name__, m.object
 			else:
 				membername, member = m
 			# if isattr is True, the member is documented as an attribute

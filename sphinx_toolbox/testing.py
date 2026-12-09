@@ -203,7 +203,7 @@ class Sphinx:
 		if rebuild in {False, True}:
 			rebuild = "env" if rebuild else ''
 
-		self.config.add(name, default, rebuild, types)
+		self.config.add(name, default, rebuild, types)  # type: ignore[arg-type]  # TODO
 
 	def add_event(self, name: str) -> None:  # noqa: PRM002
 		r"""
@@ -308,7 +308,7 @@ class Sphinx:
 
 		role = roles.GenericRole(name, nodeclass)
 
-		docutils.register_role(name, role)
+		docutils.register_role(name, role)  # type: ignore[arg-type]
 
 	def add_domain(  # noqa: PRM002
 			self,
