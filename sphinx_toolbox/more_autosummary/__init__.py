@@ -682,7 +682,7 @@ class PatchedAutoSummModuleDocumenter(autodocsumm.AutoSummModuleDocumenter):
 				else:
 					ret.append((mname, safe_getattr(self.object, mname)))  # type: ignore[arg-type]
 			except AttributeError:
-				# pylint: disable=dotted-import-in-loop)
+				# pylint: disable=dotted-import-in-loop
 				logger.warning(
 						operator.mod(
 								__("missing attribute mentioned in :members: or __all__: module %s, attribute %s"),
@@ -690,7 +690,7 @@ class PatchedAutoSummModuleDocumenter(autodocsumm.AutoSummModuleDocumenter):
 								),
 						type="autodoc",
 						)
-				# pylint: enable=dotted-import-in-loop)
+				# pylint: enable=dotted-import-in-loop
 		return False, ret
 
 

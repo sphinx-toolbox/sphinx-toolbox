@@ -57,7 +57,7 @@ repos:
       files: ^sphinx_toolbox/.*\.py$
 
  - repo: https://github.com/domdfcoding/flake2lint
-   rev: v0.4.3
+   rev: v0.5.0
    hooks:
     - id: flake2lint
 

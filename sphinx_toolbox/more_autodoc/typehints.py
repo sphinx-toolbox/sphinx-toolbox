@@ -321,7 +321,7 @@ def format_annotation(annotation: Any, fully_qualified: bool = False) -> str:
 	prefix = '' if fully_qualified else '~'
 
 	# Special cases
-	if annotation is None or annotation is type(None):  # noqa: E721
+	if annotation is None or annotation is type(None):  # noqa: E721  # pylint: disable=unidiomatic-typecheck
 		return ":py:obj:`None`"
 	elif isinstance(annotation, bool):
 		return f":py:obj:`{annotation}`"
@@ -331,19 +331,19 @@ def format_annotation(annotation: Any, fully_qualified: bool = False) -> str:
 		return f":py:obj:`{prefix}typing.Self`"
 	elif annotation is itertools.cycle:
 		return f":func:`{prefix}itertools.cycle`"
-	elif annotation is types.GetSetDescriptorType:  # noqa: E721
+	elif annotation is types.GetSetDescriptorType:  # noqa: E721  # pylint: disable=unidiomatic-typecheck
 		return f":py:class:`{prefix}types.GetSetDescriptorType`"
-	elif annotation is types.MemberDescriptorType:  # noqa: E721
+	elif annotation is types.MemberDescriptorType:  # noqa: E721  # pylint: disable=unidiomatic-typecheck
 		return f":py:class:`{prefix}types.MemberDescriptorType`"
-	elif annotation is types.MappingProxyType:  # noqa: E721
+	elif annotation is types.MappingProxyType:  # noqa: E721  # pylint: disable=unidiomatic-typecheck
 		return f":py:class:`{prefix}types.MappingProxyType`"
-	elif annotation is types.ModuleType:  # noqa: E721
+	elif annotation is types.ModuleType:  # noqa: E721  # pylint: disable=unidiomatic-typecheck
 		return f":py:class:`{prefix}types.ModuleType`"
-	elif annotation is types.FunctionType:  # noqa: E721
+	elif annotation is types.FunctionType:  # noqa: E721  # pylint: disable=unidiomatic-typecheck
 		return f":py:class:`{prefix}types.FunctionType`"
-	elif annotation is types.BuiltinFunctionType:  # noqa: E721
+	elif annotation is types.BuiltinFunctionType:  # noqa: E721  # pylint: disable=unidiomatic-typecheck
 		return f":py:class:`{prefix}types.BuiltinFunctionType`"
-	elif annotation is types.MethodType:  # noqa: E721
+	elif annotation is types.MethodType:  # noqa: E721  # pylint: disable=unidiomatic-typecheck
 		return f":py:class:`{prefix}types.MethodType`"
 	elif annotation is MethodDescriptorType:
 		return f":py:class:`{prefix}types.MethodDescriptorType`"
@@ -356,12 +356,12 @@ def format_annotation(annotation: Any, fully_qualified: bool = False) -> str:
 	elif isinstance(annotation, ForwardRef):
 		# Unresolved forward ref
 		return f":py:obj:`{prefix}.{annotation.__forward_arg__}`"
-	elif annotation is type(re.compile('')):  # noqa: E721
+	elif annotation is type(re.compile('')):  # noqa: E721  # pylint: disable=unidiomatic-typecheck
 		return f":py:class:`{prefix}typing.Pattern`"
 	elif annotation is TemporaryDirectory:
 		return f":py:obj:`{prefix}tempfile.TemporaryDirectory`"
 	elif sys.version_info >= (3, 10):  # pragma: no cover (<py310)
-		if annotation is types.UnionType:  # noqa: E721
+		if annotation is types.UnionType:  # noqa: E721  # pylint: disable=unidiomatic-typecheck
 			return f":py:data:`{prefix}types.UnionType`"
 
 	try:
@@ -432,7 +432,7 @@ def format_annotation(annotation: Any, fully_qualified: bool = False) -> str:
 		role = "class"  # With at least the 3.14 docs.
 
 	if full_name == "typing.Optional":
-		args = tuple(x for x in args if x is not type(None))  # noqa: E721
+		args = tuple(x for x in args if x is not type(None))  # noqa: E721  # pylint: disable=unidiomatic-typecheck
 
 	# TODO: unions with one or more forward refs
 
