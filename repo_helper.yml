@@ -37,6 +37,7 @@ python_versions:
     - 8.2
     - 9.0
     - 9.1
+    - 9.2
     - latest
  3.8:
   matrix_exclude:
@@ -49,6 +50,7 @@ python_versions:
     - 8.2
     - 9.0
     - 9.1
+    - 9.2
     - latest
  3.9:
   matrix_exclude:
@@ -58,16 +60,19 @@ python_versions:
     - 8.2
     - 9.0
     - 9.1
+    - 9.2
  "3.10":
   matrix_exclude:
    sphinx:
     - 8.2
     - 9.0
     - 9.1
+    - 9.2
  "3.11":
   matrix_exclude:
    sphinx:
     - 9.1
+    - 9.2
  "3.12":
   matrix_exclude:
    sphinx:
@@ -79,6 +84,7 @@ python_versions:
     - 4.1
     - 4.2
     - 4.3
+    - 9.2
  "3.13":
   matrix_exclude:
    sphinx:
@@ -121,6 +127,7 @@ python_versions:
     - 8.2
     - 9.0
     - 9.1
+    - 9.2
     - latest
  pypy38:
   matrix_exclude:
@@ -140,6 +147,7 @@ python_versions:
     - 8.2
     - 9.0
     - 9.1
+    - 9.2
     - latest
  pypy39:
   matrix_exclude:
@@ -156,6 +164,7 @@ python_versions:
     - 8.2
     - 9.0
     - 9.1
+    - 9.2
     - latest
 
 additional_ignore:
@@ -229,6 +238,7 @@ third_party_version_matrix:
     - 8.2
     - 9.0
     - 9.1
+    - 9.2
     # - latest
 
 classifiers:
