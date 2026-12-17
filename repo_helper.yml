@@ -172,7 +172,7 @@ additional_ignore:
 
 extras_require:
   testing:
-    - coincidence>=0.4.3
+    - coincidence>=0.7.0
 
 extra_sphinx_extensions:
   - sphinx_toolbox.pre_commit

@@ -24,8 +24,8 @@ Homepage = "https://github.com/sphinx-toolbox/sphinx-toolbox"
 Documentation = "https://sphinx-toolbox.readthedocs.io/en/latest"
 
 [project.optional-dependencies]
-testing = [ "coincidence>=0.4.3",]
-all = [ "coincidence>=0.4.3",]
+testing = [ "coincidence>=0.7.0",]
+all = [ "coincidence>=0.7.0",]
 
 [tool.whey]
 base-classifiers = [
