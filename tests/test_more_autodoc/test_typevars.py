@@ -33,7 +33,7 @@ def test_setup():
 	assert get_app_config_values(app.config.values["no_unbound_typevars"]) == (True, "env", [bool])
 
 
-T = TypeVar("T", bound="Item")
+T = TypeVar('T', bound="Item")
 
 
 class Item:
