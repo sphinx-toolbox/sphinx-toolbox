@@ -1,4 +1,10 @@
+# stdlib
+from typing import TypeVar
+
 # 3rd party
+import pytest
+from domdf_python_tools.paths import PathPlus
+from sphinx.application import Sphinx
 from sphinx.events import EventListener
 from sphinx.ext.autodoc.directive import AutodocDirective
 
@@ -25,3 +31,30 @@ def test_setup():
 			}
 
 	assert get_app_config_values(app.config.values["no_unbound_typevars"]) == (True, "env", [bool])
+
+
+T = TypeVar("T", bound="Item")
+
+
+class Item:
+	pass
+
+
+@pytest.fixture()
+def doc_root(tmp_pathplus: PathPlus) -> None:
+	doc_root = tmp_pathplus.parent / "test-typevar-bound"
+	doc_root.maybe_make()
+	(doc_root / "conf.py").write_lines([
+			"extensions = ['sphinx.ext.autodoc', 'sphinx_toolbox.more_autodoc.typevars']",
+			])
+	(doc_root / "index.rst").write_lines([
+			".. autotypevar:: tests.test_more_autodoc.test_typevars.T",
+			])
+
+
+@pytest.mark.usefixtures("doc_root")
+@pytest.mark.sphinx("text", testroot="test-typevar-bound")
+def test_forward_referenced_bound(app: Sphinx):
+	app.build()
+	output = (PathPlus(app.outdir) / "index.txt").read_text()
+	assert "bound=Item" in output
