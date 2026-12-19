@@ -171,6 +171,9 @@ class TypeVarDocumenter(VariableDocumenter):
 		:param forward_ref:
 		"""
 
+		if sys.version_info >= (3, 14):
+			return forward_ref.evaluate(globals=vars(sys.modules[self.object.__module__]))
+
 		if forward_ref.__forward_evaluated__:
 			return forward_ref.__forward_value__  # type: ignore[return-value]
 		else:
